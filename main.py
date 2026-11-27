@@ -9,7 +9,7 @@ import os
 
 ENTRY = "Sorry, I can't come in today \u2014 I sneezed so hard my back went out, and now it won't talk to me."
 
-OUTPUT_PATH = "/output/entry.txt"
+OUTPUT_PATH = os.environ.get("MAKEFUN_OUTPUT_PATH", "/output/entry.txt")
 
 MAX_LEN = 200
 
