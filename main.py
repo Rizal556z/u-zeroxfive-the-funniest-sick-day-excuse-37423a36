@@ -14,11 +14,20 @@ OUTPUT_PATH = "/output/entry.txt"
 MAX_LEN = 200
 
 
-def main() -> None:
-    if not (1 <= len(ENTRY) <= MAX_LEN):
-        raise ValueError(f"entry must be 1-{MAX_LEN} characters, got {len(ENTRY)}")
-    if "\n" in ENTRY or ENTRY != ENTRY.strip():
+def validate(entry: str) -> None:
+    """Guard: the entry must be exactly one line of 1-200 characters.
+
+    Rejects empty or over-long lines, embedded newlines, and surrounding
+    whitespace, so the file the judge reads is always a single clean line.
+    """
+    if not (1 <= len(entry) <= MAX_LEN):
+        raise ValueError(f"entry must be 1-{MAX_LEN} characters, got {len(entry)}")
+    if "\n" in entry or entry != entry.strip():
         raise ValueError("entry must be exactly one line with no surrounding whitespace")
+
+
+def main() -> None:
+    validate(ENTRY)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
